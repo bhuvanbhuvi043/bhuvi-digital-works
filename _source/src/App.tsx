@@ -1,23 +1,60 @@
 import { useState } from 'react'
 
-type Project = { name: string; type: string; description: string; href: string; mark: string; image?: string }
+type Project = {
+  name: string
+  type: string
+  description: string
+  href: string
+  action: string
+  mark: string
+  image?: string
+  source?: string
+}
+
+const github = 'https://github.com/bhuvanbhuvi043/'
+const resume = './assets/Bhuvaneshwaran_R_Resume.pdf'
 
 const projects: Project[] = [
-  { name: 'Card Sabha', type: 'Live multiplayer card game', description: 'A social card-playing experience with online rooms and familiar Indian card games. Play with friends from any device.', href: 'https://card-sabha.card-sabha.workers.dev/', mark: 'C', image: 'card-sabha.webp' },
-  { name: 'Webpify', type: 'Live image converter', description: 'A quick image conversion tool that helps make web-ready assets for everyday creative and website work.', href: 'https://webpify-image-converter.sheerriver2.chatgpt.site/', mark: 'W', image: 'webpify.webp' },
-  { name: 'Zetiify', type: 'Product prototype', description: 'A networking platform concept connecting founders, investors and talent with profiles, chat and focused dashboards.', href: 'https://github.com/bhuvanbhuvi043/zetiify-poc', mark: 'Z' },
-  { name: 'VisionMate', type: 'Business automation', description: 'A desktop workflow for finding business information and preparing structured outreach data for review.', href: 'https://github.com/bhuvanbhuvi043/VisionMate', mark: 'V' },
-  { name: 'World Tourism Map', type: 'Travel technology', description: 'An interactive destination discovery experience designed for travel brands and tourism audiences.', href: 'https://github.com/bhuvanbhuvi043/world-tourism-map-explorer', mark: 'W' },
-  { name: 'AI Writing Tool', type: 'AI product', description: 'A writing assistant exploring more natural, reader-friendly copy for creators and marketers.', href: 'https://github.com/bhuvanbhuvi043/AI-Text-To-Human-Text-Converter', mark: 'A' },
-  { name: 'Box Chain Arena', type: 'Multiplayer game prototype', description: 'An online strategy duel with custom arenas and Firebase multiplayer, built around quick tactical matches.', href: 'https://github.com/bhuvanbhuvi043/Box-Chain-Arena', mark: 'B' },
-  { name: 'Serpent Playground', type: 'Word game', description: 'A playful snake game where players collect the right words to form a sentence.', href: 'https://github.com/bhuvanbhuvi043/serpentplaygroung', mark: 'S' },
-  { name: 'Lunch Time', type: 'Food delivery concept', description: 'A food delivery app concept focused on convenience, choice and thoughtful service.', href: 'https://github.com/bhuvanbhuvi043/lunch-time-app', mark: 'L' },
+  {
+    name: 'Card Sabha', type: 'Web game · Android in closed testing', mark: 'C', image: 'card-sabha.webp',
+    description: 'I brought Pairs, Mangatha and 123 Sequence to the same table. Play solo, pass one device around, or share a room code with friends.',
+    href: 'https://card-sabha.card-sabha.workers.dev/', action: 'Play on the web',
+  },
+  {
+    name: 'Box Chain Arena', type: 'Android · Published on Google Play', mark: 'B',
+    description: 'A 100-stage strategy game with an AI opponent. I used Firebase for private multiplayer rooms, player profiles and match statistics.',
+    href: 'https://play.google.com/store/apps/details?id=com.bhuvidigitalworks.boxchainarena', action: 'View on Google Play',
+    source: github + 'Box-Chain-Arena',
+  },
+  {
+    name: 'ParkThara', type: 'TypeScript · Early access', mark: 'P',
+    description: 'A marketplace for parking spaces and EV chargers. The server calculates prices and checks availability in Cloudflare D1 so two drivers cannot reserve the same slot.',
+    href: 'https://parkthara.sheerriver2.chatgpt.site/', action: 'Explore early access', source: github + 'parkthara',
+  },
+  {
+    name: 'SwiftDispatch', type: 'React & Node.js · Campaign demo', mark: 'S',
+    description: 'Import up to 20,000 contacts from one Excel sheet, spot duplicates and preview personalised messages. The desktop app adds opt-out checks and scheduled sending through the WhatsApp Business Cloud API.',
+    href: 'https://bhuvanbhuvi043.github.io/SwiftDispatch/', action: 'Open the demo', source: github + 'SwiftDispatch/',
+  },
+]
+
+const moreWork = [
+  { name: 'Word Serpent', detail: 'Steer a snake to collect letters and spell words across 50 stages. Play in a browser with touch or keyboard controls. The Android version is in closed testing.', links: [['Play on the web', 'https://bhuvanbhuvi043.github.io/serpentplaygroung/'], ['Source', github + 'serpentplaygroung']] },
+  { name: 'Itihasa Prep', detail: 'A TNPSC and UPSC history study tool. I turned 1,031 exam records into 404 flashcards and indexed 534 historical figures by exam frequency. Gemini provides Tamil and Hindi translations.', links: [['Open the study tool', 'https://itihasa-prep-tnpsc-upsc-history-study-studio.ai.studio/'], ['Source', github + 'itihasa-prep']] },
+  { name: 'VisionMate & AI Writing Tool', detail: 'I built a multithreaded Tkinter app that collects business listings with Selenium and exports them to Excel. A separate Streamlit editor uses T5 to paraphrase text.', links: [['Desktop app source', github + 'VisionMate'], ['Writing tool source', github + 'AI-Text-To-Human-Text-Converter']] },
+  { name: 'Aniya', detail: 'A voice and text interface prototype. Preset replies demonstrate conversations in Tamil, Tanglish and English.', links: [['Open the prototype', 'https://aniya-voice-assistant.sheerriver2.chatgpt.site/']] },
+]
+
+const experiments = [
+  ['Zetiify', 'Founder and investor networking prototype', github + 'zetiify-poc'],
+  ['World Tourism Map', 'Interactive destination explorer', github + 'world-tourism-map-explorer'],
+  ['Lunch Time', 'Food delivery app concept', github + 'lunch-time-app'],
 ]
 
 const services = [
-  { no: '01', title: 'Websites that earn trust', text: 'Fast, responsive business websites and landing pages with clear messaging, confident design and a path to enquiry.', tags: 'Web design · WordPress · Landing pages' },
+  { no: '01', title: 'Websites that earn trust', text: 'WordPress sites and React applications, from tour booking enquiries to dashboards for managing customer data.', tags: 'React · TypeScript · WordPress' },
   { no: '02', title: 'SEO built into the foundations', text: 'Search-ready page structure, useful content, on-page improvements and a practical plan for becoming easier to find.', tags: 'Technical SEO · Content · Local search' },
-  { no: '03', title: 'AI and automation that save time', text: 'Useful AI tools and repeatable workflows that reduce busywork and help your team move with more focus.', tags: 'AI workflows · Python · Data tools' },
+  { no: '03', title: 'AI and automation that save time', text: 'Python scripts and CRM workflows for the repetitive parts of publishing, spreadsheet processing and lead follow-up.', tags: 'AI workflows · Python · Data tools' },
   { no: '04', title: 'Creative work with a clear purpose', text: 'Campaign visuals, short-form video concepts and content designed to look consistent and make the next step obvious.', tags: 'Social creative · Video · Copywriting' },
 ]
 
@@ -56,13 +93,13 @@ function App() {
         <section className="hero section wrap" id="home">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-dot" /> Independent digital studio · Chennai, India</p>
-            <h1>Make your next<br />digital move <em>matter.</em></h1>
-            <p className="hero-intro">Websites, search, automation and creative work — thoughtfully brought together to help good businesses grow.</p>
+            <h1>Web apps, games<br />and <em>automation.</em></h1>
+            <p className="hero-intro">I’m Bhuvaneshwaran R, a full stack developer and automation engineer in Chennai. I built the FindHolidays travel website and published Box Chain Arena on Google Play.</p>
             <div className="hero-ctas">
               <a className="button button-dark" href="#contact">Start a conversation <Arrow diagonal /></a>
               <a className="text-link" href="#work">Explore the work <Arrow /></a>
             </div>
-            <div className="hero-note"><span className="note-line" /> Built for clarity. Made to move business forward.</div>
+            <a className="resume-entry" href={resume} download>Download my résumé (PDF)</a>
           </div>
           <div className="hero-art" aria-label="A look into the Bhuvi Digital Works studio">
             <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
@@ -75,36 +112,112 @@ function App() {
         </section>
 
         <section className="intro-band">
-          <div className="wrap intro-band-inner"><p>SMALL STUDIO<br />BIG PICTURE THINKING</p><h2>From the first impression to the follow-through, every touchpoint should work harder for your brand.</h2><span className="intro-index">01 / 04</span></div>
+          <div className="wrap case-teaser">
+            <p>Featured case study</p>
+            <h2>How I built the FindHolidays travel website and automated itinerary preparation.</h2>
+            <a className="text-link" href="#findholidays">Read the case study</a>
+          </div>
         </section>
 
         <section className="section services-section wrap" id="services">
-          <div className="section-heading"><div><p className="eyebrow">A connected set of capabilities</p><h2>Good work starts<br />with <em>good thinking.</em></h2></div><p className="section-summary">One partner for the digital pieces that shape how customers find you, understand you and choose you.</p></div>
+          <div className="section-heading"><div><p className="eyebrow">Services</p><h2>What I can <em>build.</em></h2></div><p className="section-summary">I build websites, improve local search visibility and connect the tools that keep customer enquiries moving.</p></div>
           <div className="services-list">{services.map((service) => <article className="service-row" key={service.no}><span className="service-no">{service.no}</span><div><h3>{service.title}</h3><p>{service.text}</p><div className="service-tags">{service.tags.split(' · ').map((tag) => <span key={tag}>{tag}</span>)}</div></div><span className="service-plus" aria-hidden="true">↗</span></article>)}</div>
         </section>
 
         <section className="work-section" id="work">
           <div className="wrap section work-inner">
-            <div className="section-heading"><div><p className="eyebrow">Selected work & experiments</p><h2>Ideas made<br /><em>real.</em></h2></div><p className="section-summary">A selection of digital products, prototypes and practical tools built around real-world needs.</p></div>
-            <div className="project-grid">{projects.map((project, index) => <a className={`project-card project-${index + 1}`} href={project.href} target="_blank" rel="noreferrer" key={project.name}>{project.image && <img className="project-art" src={`./assets/${project.image}`} alt="" loading="lazy" decoding="async" width="900" height="600" />}<div className="project-card-top"><span>{project.type}</span><Arrow diagonal /></div><div className="project-mark">{project.mark}</div><div className="project-card-copy"><h3>{project.name}</h3><p>{project.description}</p><span className="project-visit">View project <Arrow /></span></div></a>)}</div>
+            <div className="section-heading">
+              <div><p className="eyebrow">Selected work</p><h2>Games and <em>web apps.</em></h2></div>
+              <p className="section-summary">Explore a released Android game, play cards with friends, or try the booking and messaging tools I built.</p>
+            </div>
+            <div className="project-grid">
+              {projects.map((project) => (
+                <article className="project-card" key={project.name}>
+                  {project.image && <img className="project-art" src={`./assets/${project.image}`} alt="" loading="lazy" decoding="async" width="900" height="600" />}
+                  <span className="project-card-top">{project.type}</span>
+                  <span className="project-mark" aria-hidden="true">{project.mark}</span>
+                  <div className="project-card-copy">
+                    <h3>{project.name}</h3><p>{project.description}</p>
+                    <div className="project-actions">
+                      <a href={project.href} target="_blank" rel="noreferrer" className="project-visit">{project.action}</a>
+                      {project.source && <a href={project.source} aria-label={`${project.name} source on GitHub`} target="_blank" rel="noreferrer">Source</a>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <h3 className="subheading">Study tools, games and prototypes</h3>
+            <div className="work-list">{moreWork.map((item) => (
+              <article key={item.name}>
+                <h4>{item.name}</h4><p>{item.detail}</p>
+                <div className="project-actions">{item.links.map(([label, url]) => (
+                  <a href={url} key={url} aria-label={`${item.name}: ${label}`} target="_blank" rel="noreferrer">{label}</a>
+                ))}</div>
+              </article>
+            ))}</div>
+            <details className="experiments">
+              <summary>Earlier experiments</summary>
+              <ul>{experiments.map(([name, detail, url]) => (
+                <li key={name}><a href={url} target="_blank" rel="noreferrer">{name}</a> · {detail}</li>
+              ))}</ul>
+            </details>
             <div className="work-foot"><span>More experiments and source code</span><a href="https://github.com/bhuvanbhuvi043" target="_blank" rel="noreferrer">Explore GitHub <Arrow diagonal /></a></div>
           </div>
         </section>
 
-        <section className="proof-section">
-          <div className="wrap proof-inner"><div className="proof-heading"><div><p className="eyebrow">Beyond the build</p><h2>Digital work that<br /><em>shows up.</em></h2></div><p>Strong digital presence is a whole experience. Here are a few places where the work continues across websites, content and business operations.</p></div><div className="proof-cards"><a href="https://www.findholidays.in/" target="_blank" rel="noreferrer"><span className="proof-number">01 / TRAVEL</span><strong>Find Holidays India</strong><span>Website, destination content and creative support for a travel brand.</span><i>Visit website <Arrow diagonal /></i></a><a href="https://www.youtube.com/@FindHolidaysIndia/videos" target="_blank" rel="noreferrer"><span className="proof-number">02 / CONTENT</span><strong>Creative in motion</strong><span>Travel videos, short-form stories and social content built for discovery.</span><i>View channel <Arrow diagonal /></i></a><a href="https://menschforce.org/" target="_blank" rel="noreferrer"><span className="proof-number">03 / OPERATIONS</span><strong>MenschForce</strong><span>Experience across web development, CRM workflows and SharePoint support.</span><i>Visit website <Arrow diagonal /></i></a></div></div>
+        <section className="proof-section" id="findholidays">
+          <div className="wrap proof-inner">
+            <div className="proof-heading">
+              <div><p className="eyebrow">Case study · Travel publishing</p><h2>Building <em>FindHolidays.</em></h2></div>
+              <p>As the sole developer and content creator, I launched the company’s first website using WordPress, Elementor and WP Travel Engine. I built tour listings, itinerary templates and enquiry forms, then connected enquiries to CRM follow-ups.</p>
+            </div>
+            <div className="proof-cards">
+              <a href="https://findholidays.in/trip/" target="_blank" rel="noreferrer">
+                <strong>Itinerary preparation</strong><span>My workflow drafts daily schedules and publishes them to WordPress. I estimate it cut manual preparation by 90%.</span><i>Explore the tour pages</i>
+              </a>
+              <a href="https://findholidays.in/blog/" target="_blank" rel="noreferrer">
+                <strong>Travel search and publishing</strong><span>I created 200+ website pages and 1,000 blog posts, optimised destination pages for Chennai searches and tracked indexing in Google Search Console.</span><i>Read the travel guides</i>
+              </a>
+              <a href="https://www.youtube.com/@FindHolidaysIndia" target="_blank" rel="noreferrer">
+                <strong>16,000 creative assets</strong><span>I created 1,000 horizontal videos, 5,000 shorts and 10,000 posters for the brand’s Instagram, Facebook and YouTube channels.</span><i>Watch FindHolidays India</i>
+              </a>
+            </div>
+          </div>
         </section>
 
         <section className="products-section section wrap" id="products">
-          <div className="products-title"><p className="eyebrow">Made for the everyday</p><h2>Small tools.<br /><em>Useful impact.</em></h2><p>Focused products designed to make common creative tasks easier. Explore what’s live.</p></div>
+          <div className="products-title"><p className="eyebrow">Live products</p><h2>Try them <em>yourself.</em></h2><p>Convert a set of images for your website or start a card game in your browser.</p></div>
           <div className="product-list">
+            <a className="product-row" href="https://bhuvi-pixel-lab.sheerriver2.chatgpt.site/" target="_blank" rel="noreferrer">
+              <span className="product-icon" aria-hidden="true">P</span>
+              <span className="product-copy"><span className="product-category">Browser tool</span><strong>Bhuvi Pixel Lab</strong><small>WebP converter</small></span>
+              <span className="product-desc">At 80% quality, three sample images used 85.7% less space in total while keeping their original pixel dimensions.</span>
+              <span className="product-arrow"><Arrow diagonal /></span>
+            </a>
             <a className="product-row webpify" href="https://webpify-image-converter.sheerriver2.chatgpt.site/" target="_blank" rel="noreferrer"><span className="product-icon">W<span>↗</span></span><span className="product-copy"><span className="product-category">IMAGE TOOL · LIVE</span><strong>Webpify</strong><small>Image Converter</small></span><span className="product-desc">Convert images for the modern web. A simple utility to make image workflows lighter.</span><span className="product-arrow"><Arrow diagonal /></span></a>
             <a className="product-row cardsabha" href="https://card-sabha.card-sabha.workers.dev/" target="_blank" rel="noreferrer"><span className="product-icon">C<span>↗</span></span><span className="product-copy"><span className="product-category">CARD GAME · LIVE</span><strong>Card Sabha</strong><small>Play together, anywhere</small></span><span className="product-desc">A social card-playing experience bringing people together around a familiar table.</span><span className="product-arrow"><Arrow diagonal /></span></a>
           </div>
         </section>
 
         <section className="about-section" id="about">
-          <div className="wrap about-inner section"><div className="portrait-wrap"><img src="./assets/Bhuvaneshwaran R.jpeg" alt="Bhuvaneshwaran R, founder of Bhuvi Digital Works" loading="lazy" /><span className="portrait-caption">THE PERSON BEHIND THE WORK</span></div><div className="about-copy"><p className="eyebrow">A little about me</p><h2>Hi, I’m <em>Bhuvaneshwaran.</em></h2><p>I’m an AI full stack developer and digital execution specialist based in Chennai. I enjoy connecting technical thinking with strong creative work — making websites, content and tools useful, clear and ready for the real world.</p><p>With 3+ years of experience across web, AI automation and digital marketing, I work closely with businesses to take an idea from “we should do this” to something people can actually use.</p><div className="about-facts"><span>Chennai, Tamil Nadu</span><span>3+ years building</span><span>Curious by default</span></div><a className="text-link" href="https://www.linkedin.com/in/bhuvaneshwaran-r04031999/" target="_blank" rel="noreferrer">Connect on LinkedIn <Arrow diagonal /></a></div></div>
+          <div className="wrap about-inner section"><div className="portrait-wrap"><img src="./assets/Bhuvaneshwaran R.jpeg" alt="Bhuvaneshwaran R, founder of Bhuvi Digital Works" loading="lazy" /><span className="portrait-caption">THE PERSON BEHIND THE WORK</span></div><div className="about-copy">
+              <p className="eyebrow">About the developer</p>
+              <h2>Hi, I’m <em>Bhuvaneshwaran.</em></h2>
+              <p>I'm a Full Stack Developer &amp; Automation Engineer with 3+ years of experience. At FindHolidays I work as Web Developer &amp; SEO Analyst. I also build games, including Box Chain Arena, my published Android strategy game.</p>
+              <dl className="career">
+                <dt>February 2025 – present</dt><dd><strong>Web Developer &amp; SEO Analyst · FindHolidays</strong><br />WordPress development, Chennai-focused SEO, itinerary automation and CRM lead follow-up.</dd>
+                <dt>March 2023 – December 2024</dt><dd><strong>AI Developer &amp; Full Stack Automation Engineer · Digiblitz-Sonicorn &amp; MenschForce</strong><br />React Native screens and REST integrations, WordPress plugins, SharePoint workflows and CRM automation.</dd>
+                <dt>June – December 2023</dt><dd><strong>Programmer Analyst Intern · MenschForce Society</strong><br />WordPress maintenance, CRM records and deployment support.</dd>
+              </dl>
+              <p><strong>Education</strong><br />B.Sc. in Computer Science, University of Madras (2019). Full Stack Development and AWS training at Besant Technologies (2022–2023), followed by Back End Development and APIs at freeCodeCamp (2025).</p>
+              <div className="about-facts"><span>Chennai, Tamil Nadu</span><span>Tamil &amp; English</span></div>
+              <div className="about-actions">
+                <a className="button button-dark" href={resume} download>Download résumé (PDF)</a>
+                <a className="text-link" href="https://www.linkedin.com/in/bhuvaneshwaran-r04031999/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a className="text-link" href="https://menschforce.org/" target="_blank" rel="noreferrer">MenschForce</a>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="contact-section wrap section" id="contact"><div className="contact-panel"><div className="contact-orb" /><p className="eyebrow">Have a good one in mind?</p><h2>Let’s make<br />something <em>work.</em></h2><p className="contact-intro">Tell me what you’re building, what’s getting in the way, or what you’d like to make better. We’ll take it from there.</p><a className="button button-lime" href="mailto:bhuvanbhuvi043@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20project">Tell me about your project <Arrow diagonal /></a><div className="contact-direct"><a href="mailto:bhuvanbhuvi043@gmail.com">bhuvanbhuvi043@gmail.com</a><a href="tel:+917448488925">+91 74484 88925</a></div></div></section>
